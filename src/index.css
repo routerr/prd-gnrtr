@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Catppuccin Mocha 自訂樣式 */
+body {
+  @apply bg-base text-text;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* 自訂捲軸 */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-mantle;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface2 rounded-lg;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-overlay0;
+}
+
+/* 選取文字顏色 */
+::selection {
+  @apply bg-mauve/30 text-text;
+}
+
+/* 平滑動畫 */
+* {
+  @apply transition-colors duration-200;
+}
