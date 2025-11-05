@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useStore } from './useStore';
 import { generatePRD, generatePlan } from './api';
 import PRDForm from './PRDForm';
@@ -7,10 +7,11 @@ import ResultDisplay from './ResultDisplay';
 
 function App() {
   const [activeTab, setActiveTab] = useState('form'); // 'form' or 'api'
-  
+
   const {
     formData,
     apiConfig,
+    themeConfig,
     isGenerating,
     error,
     setGeneratedPRD,
@@ -19,6 +20,16 @@ function App() {
     setError,
     resetForm,
   } = useStore();
+
+  // Apply theme to document root
+  useEffect(() => {
+    const root = document.documentElement;
+    const theme = themeConfig?.theme || 'mocha';
+    const accent = themeConfig?.accentColor || 'rosewater';
+
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-accent', accent);
+  }, [themeConfig]);
 
   const handleGenerate = async () => {
     // 驗證必填欄位
@@ -70,7 +81,7 @@ function App() {
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-mauve mb-2">
+              <h1 className="text-3xl font-bold text-accent mb-2">
                 📋 PRD Generator for Taskmaster.ai
               </h1>
               <p className="text-subtext0">
@@ -104,8 +115,8 @@ function App() {
                 <button
                   onClick={() => setActiveTab('form')}
                   className={`flex-1 px-6 py-4 font-semibold transition-colors
-                    ${activeTab === 'form' 
-                      ? 'bg-surface0 text-mauve border-b-2 border-mauve' 
+                    ${activeTab === 'form'
+                      ? 'bg-surface0 text-accent border-b-2 border-accent'
                       : 'text-subtext0 hover:text-text hover:bg-surface0/50'
                     }`}
                 >
@@ -114,8 +125,8 @@ function App() {
                 <button
                   onClick={() => setActiveTab('api')}
                   className={`flex-1 px-6 py-4 font-semibold transition-colors
-                    ${activeTab === 'api' 
-                      ? 'bg-surface0 text-mauve border-b-2 border-mauve' 
+                    ${activeTab === 'api'
+                      ? 'bg-surface0 text-accent border-b-2 border-accent'
                       : 'text-subtext0 hover:text-text hover:bg-surface0/50'
                     }`}
                 >
@@ -124,7 +135,8 @@ function App() {
               </div>
 
               <div className="p-6">
-                {activeTab === 'form' ? <PRDForm /> : <APIConfig />}
+                {activeTab === 'form' && <PRDForm />}
+                {activeTab === 'api' && <APIConfig />}
               </div>
             </div>
 
@@ -146,12 +158,12 @@ function App() {
               <button
                 onClick={handleGenerate}
                 disabled={isGenerating}
-                className={`flex-1 px-8 py-4 rounded-lg font-bold text-lg
-                  flex items-center justify-center gap-3
+                className={`flex-1 px-8 py-5 rounded-xl font-bold text-lg
+                  flex items-center justify-center gap-3 shadow-lg
                   ${isGenerating
                     ? 'bg-surface1 text-overlay0 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-mauve to-blue hover:from-mauve/90 hover:to-blue/90 text-base'
-                  } transition-all`}
+                    : 'bg-gradient-to-br from-rosewater via-pink to-mauve hover:shadow-rosewater/50 hover:scale-[1.02] text-base'
+                  } transition-all duration-300`}
               >
                 {isGenerating ? (
                   <>
@@ -174,10 +186,10 @@ function App() {
               <button
                 onClick={handleReset}
                 disabled={isGenerating}
-                className="px-6 py-4 bg-surface0 hover:bg-surface1 text-text 
-                         rounded-lg border border-surface2 
+                className="px-6 py-5 bg-surface0 hover:bg-surface1 text-text
+                         rounded-xl border border-surface2
                          disabled:opacity-50 disabled:cursor-not-allowed
-                         transition-all"
+                         transition-all duration-300"
               >
                 🔄 重置
               </button>
@@ -188,28 +200,28 @@ function App() {
           <div className="space-y-6">
             {/* How it works */}
             <div className="bg-mantle rounded-lg p-6 border border-surface1">
-              <h3 className="text-lg font-bold text-lavender mb-4">💡 如何使用</h3>
+              <h3 className="text-lg font-bold text-accent mb-4">💡 如何使用</h3>
               <ol className="space-y-3 text-sm text-subtext0">
                 <li className="flex gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-mauve/20 text-mauve flex items-center justify-center font-bold text-xs">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold text-xs">
                     1
                   </span>
                   <span>填寫專案資訊表單</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-mauve/20 text-mauve flex items-center justify-center font-bold text-xs">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold text-xs">
                     2
                   </span>
                   <span>設定 OpenRouter API Key 和模型</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-mauve/20 text-mauve flex items-center justify-center font-bold text-xs">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold text-xs">
                     3
                   </span>
                   <span>點擊生成按鈕</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-mauve/20 text-mauve flex items-center justify-center font-bold text-xs">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold text-xs">
                     4
                   </span>
                   <span>下載 prd.txt 並用於 Taskmaster</span>
@@ -219,7 +231,7 @@ function App() {
 
             {/* Features */}
             <div className="bg-mantle rounded-lg p-6 border border-surface1">
-              <h3 className="text-lg font-bold text-lavender mb-4">✨ 功能特色</h3>
+              <h3 className="text-lg font-bold text-accent mb-4">✨ 功能特色</h3>
               <ul className="space-y-2 text-sm text-subtext0">
                 <li className="flex items-start gap-2">
                   <span className="text-green mt-0.5">✓</span>
@@ -246,7 +258,7 @@ function App() {
 
             {/* Links */}
             <div className="bg-mantle rounded-lg p-6 border border-surface1">
-              <h3 className="text-lg font-bold text-lavender mb-4">🔗 相關連結</h3>
+              <h3 className="text-lg font-bold text-accent mb-4">🔗 相關連結</h3>
               <div className="space-y-3">
                 <a
                   href="https://docs.task-master.dev"

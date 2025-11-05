@@ -111,7 +111,7 @@ export default function ResultDisplay() {
 
       {/* 使用說明 */}
       <div className="bg-surface0 border border-surface2 rounded-lg p-6">
-        <h3 className="text-lg font-semibold text-lavender mb-3">📘 接下來該做什麼？</h3>
+        <h3 className="text-lg font-semibold text-accent mb-3">📘 接下來該做什麼？</h3>
         <ol className="text-sm text-subtext0 space-y-2 list-decimal list-inside">
           <li>下載 <code className="text-blue bg-mantle px-2 py-1 rounded">prd.txt</code> 檔案</li>
           <li>在你的專案目錄中執行 <code className="text-blue bg-mantle px-2 py-1 rounded">npm install -g task-master-ai</code></li>

@@ -10,7 +10,7 @@ export default function PRDForm() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-mauve mb-6">📝 專案資訊</h2>
+      <h2 className="text-2xl font-bold text-accent mb-6">📝 專案資訊</h2>
       
       {/* 專案名稱 */}
       <div>
